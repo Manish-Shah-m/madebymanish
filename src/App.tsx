@@ -95,10 +95,41 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title =
+    const title =
       view === "projects"
-        ? "Project Directory — Manish Shah"
-        : "Manish Shah — Web Designer, Full-Stack Developer & Data Science";
+        ? "ManishCodes Project Directory — Manish Shah | MERN, Web Design & Data Science"
+        : "ManishCodes — Manish Shah | Web Designer, MERN Developer & Data Scientist";
+    const description =
+      view === "projects"
+        ? "Browse ManishCodes' web design, MERN full-stack and data science projects by Manish Shah."
+        : "ManishCodes is Manish Shah's portfolio for web design, MERN development, React projects and interactive data science.";
+    document.title = title;
+
+    const setMeta = (selector: string, attribute: "name" | "property", content: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${selector}"]`);
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(attribute, selector);
+        document.head.appendChild(element);
+      }
+      element.content = content;
+    };
+
+    setMeta("description", "name", description);
+    setMeta("og:title", "property", title);
+    setMeta("og:description", "property", description);
+    setMeta("og:url", "property", "https://madebymanish.vercel.app/");
+    setMeta("twitter:title", "name", title);
+    setMeta("twitter:description", "name", description);
+
+    const canonical =
+      document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]') ?? (() => {
+        const link = document.createElement("link");
+        link.rel = "canonical";
+        document.head.appendChild(link);
+        return link;
+      })();
+    canonical.href = "https://madebymanish.vercel.app/";
     if (view === "home" && pending.current) {
       const id = pending.current;
       pending.current = null;

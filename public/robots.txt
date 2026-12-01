@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://manishshah.dev/sitemap.xml
+Host: https://madebymanish.vercel.app
+Sitemap: https://madebymanish.vercel.app/sitemap.xml
