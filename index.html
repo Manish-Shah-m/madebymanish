@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manish Shah — Web Designer, Full-Stack Developer &amp; Data Science</title>
+    <meta
+      name="description"
+      content="Portfolio of Manish Shah — web designer, MERN full-stack developer and data science enthusiast. Selected projects, services and an interactive Data Lab."
+    />
+    <meta name="author" content="Manish Shah" />
+    <meta name="theme-color" content="#F3EEE2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1410" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://manishshah.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Manish Shah" />
+    <meta property="og:title" content="Manish Shah — Design. Develop. Decode." />
+    <meta
+      property="og:description"
+      content="Designing experiences. Engineering ideas. Exploring data. A portfolio with an interactive Data Lab."
+    />
+    <meta property="og:url" content="https://manishshah.dev/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Manish Shah — Design. Develop. Decode." />
+    <meta
+      name="twitter:description"
+      content="Web designer, full-stack developer and data science enthusiast."
+    />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Manish Shah",
+        "url": "https://manishshah.dev/",
+        "jobTitle": "Web Designer & Full-Stack Developer",
+        "knowsAbout": [
+          "Web Design",
+          "UI/UX Design",
+          "MERN Stack",
+          "React",
+          "Node.js",
+          "Data Science",
+          "Machine Learning"
+        ]
+      }
+    </script>
+
+    <!-- Apply the saved theme, or default to light, before first paint -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("ms-theme");
+          var t = s === "dark" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
