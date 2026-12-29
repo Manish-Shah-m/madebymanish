@@ -29,6 +29,18 @@ const Chrome = ({ c }: { c: C }) => (
 function Scene({ art, c }: { art: ArtKind; c: C }) {
   const s = { stroke: c.fg, strokeWidth: 2, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   switch (art) {
+    case "database":
+      return (
+        <g {...s}>
+          {[0, 1, 2].map((i) => (
+            <path key={i} d={`M56 ${82 + i * 42}v34c0 22 108 22 108 0v-34c0-22-108-22-108 0s108 22 108 0`} fill={c.soft} fillOpacity=".45" />
+          ))}
+          <path d="M168 138h40" strokeDasharray="3 6" />
+          <rect x="212" y="66" width="150" height="144" rx="4" />
+          <path d="M212 94h150M212 123h150M212 152h150M212 181h150M262 66v144" strokeOpacity=".45" />
+          <path d="M274 138h62" stroke={c.hi} strokeWidth="6" />
+        </g>
+      );
     case "archive":
       return (
         <g>

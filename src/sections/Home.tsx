@@ -1,9 +1,9 @@
 import { motion, useScroll, useTransform } from "motion/react";
+import { Camera } from "lucide-react";
 import { useRef } from "react";
 import HeroArt from "@/components/HeroArt";
 import { Magnetic, Note, ScribbleCircle, ScribbleUnderline } from "@/components/ui";
 import { ArrowUR } from "@/components/icons";
-import { site } from "@/config";
 import { useNav } from "@/lib/nav";
 
 const line = {
@@ -31,9 +31,19 @@ export default function Home() {
       <header className="relative mx-auto flex max-w-7xl items-center justify-between pb-10 pt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
         <span className="flex items-center gap-2">
           <span className="font-display text-xl normal-case italic tracking-normal text-ink" style={{ fontWeight: 600 }}>
-            Manish Shah
+            MadeByManish
           </span>
           <span className="hidden sm:inline">/ portfolio ’26</span>
+          <a
+            href="https://still-room-two.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open StillRoom in a new tab"
+            title="StillRoom"
+            className="ml-1 grid h-7 w-7 place-items-center rounded-full text-muted opacity-45 transition-all duration-300 hover:-translate-y-0.5 hover:rotate-[-3deg] hover:bg-surface hover:text-accent hover:opacity-100 focus-visible:opacity-100"
+          >
+            <Camera size={14} strokeWidth={1.5} />
+          </a>
         </span>
         <span className="hidden items-center gap-2 sm:flex">
           <span>Design</span>
@@ -85,7 +95,7 @@ export default function Home() {
             transition={{ delay: 0.9, duration: 0.8 }}
             className="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
           >
-            I’m <span className="text-ink">Manish Shah</span>. I turn ideas into thoughtful digital experiences through design,
+            I’m <span className="text-ink">Manish Shah</span>, the creator of MadeByManish. I turn ideas into thoughtful digital experiences through design,
             development, and data-driven thinking.
           </motion.p>
 
@@ -99,10 +109,10 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => goTo("projects")}
-                className="group inline-flex items-center gap-3 rounded-full bg-ink py-3.5 pl-7 pr-3 text-[0.95rem] font-semibold text-paper transition-colors hover:bg-accent hover:text-onaccent"
+                className="group inline-flex items-center gap-3 rounded-full bg-ink py-3.5 pl-7 pr-3 text-[0.95rem] font-semibold text-paper transition-[background-color,color,transform,border-color] duration-300 hover:-translate-y-0.5 hover:bg-accent hover:text-onaccent active:translate-y-px active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 Explore Projects
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-paper text-ink transition-transform duration-300 group-hover:rotate-45">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-paper text-ink transition-transform duration-300 group-hover:rotate-45 group-active:rotate-[20deg]">
                   <ArrowUR size={18} />
                 </span>
               </button>
@@ -111,20 +121,11 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => goTo("contact")}
-                className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-7 py-3.5 text-[0.95rem] font-semibold transition-colors hover:border-ink hover:bg-ink/[0.06]"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-7 py-3.5 text-[0.95rem] font-semibold transition-[background-color,color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-ink hover:bg-ink/[0.06] active:translate-y-px active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 Let’s Connect
               </button>
             </Magnetic>
-            {site.available && (
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-muted">
-                <span className="relative flex h-2 w-2">
-                  <span className="ping-soft absolute inset-0 rounded-full bg-accent2" />
-                  <span className="relative h-2 w-2 rounded-full bg-accent2" />
-                </span>
-                {site.availabilityText}
-              </span>
-            )}
           </motion.div>
         </motion.div>
 

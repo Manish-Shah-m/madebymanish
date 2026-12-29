@@ -1,8 +1,9 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 import ProjectArt from "@/components/ProjectArt";
 import { ArrowUR, GithubIcon } from "@/components/icons";
 import { Magnetic, Note, Reveal, SectionTag } from "@/components/ui";
-import { projects, repoLink, type Project } from "@/config";
+import { projects, type Project } from "@/config";
 import { useNav } from "@/lib/nav";
 
 export function ProjectLinks({ p, size = "md" }: { p: Project; size?: "sm" | "md" }) {
@@ -10,6 +11,7 @@ export function ProjectLinks({ p, size = "md" }: { p: Project; size?: "sm" | "md
   const cls = `inline-flex items-center gap-1.5 rounded-full border border-ink/25 font-mono uppercase tracking-wider transition-colors hover:border-ink hover:bg-ink hover:text-paper ${
     size === "sm" ? "px-3 py-1 text-[10px]" : "px-3.5 py-1.5 text-[11px]"
   }`;
+  if (!p.internal && !p.live && !p.repo) return null;
   return (
     <div className="flex flex-wrap items-center gap-2">
       {p.internal && (
@@ -22,8 +24,8 @@ export function ProjectLinks({ p, size = "md" }: { p: Project; size?: "sm" | "md
           Live preview <ArrowUR size={13} />
         </a>
       )}
-      {!p.internal && (
-        <a href={repoLink(p)} target="_blank" rel="noopener noreferrer" className={cls} aria-label={`${p.name} on GitHub`}>
+      {p.repo && (
+        <a href={p.repo} target="_blank" rel="noopener noreferrer" className={cls} aria-label={`${p.name} on GitHub`}>
           <GithubIcon size={13} /> GitHub
         </a>
       )}
@@ -31,57 +33,69 @@ export function ProjectLinks({ p, size = "md" }: { p: Project; size?: "sm" | "md
   );
 }
 
-function Card({ p, i, ratio, className = "" }: { p: Project; i: number; ratio: string; className?: string }) {
+/** vertical offset between pinned cards, so each one leaves an edge showing */
+const STEP = 12;
+
+function StackCard({ p, i }: { p: Project; i: number }) {
+  const ref = useRef<HTMLLIElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollY } = useScroll();
+
+  /* how many later cards have settled on top of this one (fractional) */
+  const covered = useTransform(scrollY, () => {
+    const li = ref.current;
+    const list = li?.parentElement;
+    if (!li || !list || reduced) return 0;
+    const gap = li.nextElementSibling ? parseFloat(getComputedStyle(li.nextElementSibling).marginTop) : 0;
+    const scrolled = parseFloat(getComputedStyle(list.firstElementChild!).top) - list.getBoundingClientRect().top;
+    return Math.min(Math.max(scrolled / (li.offsetHeight + gap) - i, 0), projects.length - 1 - i);
+  });
+  const scale = useTransform(covered, (v) => 1 - v * 0.016);
+  const shade = useTransform(covered, (v) => Math.min(v, 3) * 0.035);
+
   return (
-    <Reveal delay={(i % 3) * 0.08} className={className}>
-      <motion.article whileHover="hover" initial="rest" className="group relative flex h-full flex-col">
-        <div className={`relative overflow-hidden rounded-[4px] border border-ink/80 ${ratio}`}>
-          <motion.div
-            className="absolute inset-0"
-            variants={{ rest: { scale: 1, rotate: 0 }, hover: { scale: 1.06, rotate: -0.6 } }}
-            transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
-          >
+    <li
+      ref={ref}
+      className="stack-card sticky"
+      style={{ top: `calc(var(--stack-top) + ${i * STEP}px)`, marginBottom: (projects.length - 1 - i) * STEP }}
+    >
+      <motion.article
+        style={{ scale }}
+        className="relative flex h-full origin-top flex-col overflow-hidden rounded-[4px] border border-ink/80 bg-paper md:flex-row-reverse"
+      >
+        <div className="relative min-h-0 flex-1 overflow-hidden border-b border-ink/80 md:flex-[1.25] md:border-b-0 md:border-l">
+          <div className="absolute inset-0">
             <ProjectArt art={p.art} tone={p.tone} image={p.image} name={p.name} />
-          </motion.div>
-          <span className="absolute left-3 top-9 rounded-full bg-paper/90 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest text-ink backdrop-blur">
-            {p.categories[0]}
-          </span>
-          <motion.span
-            variants={{ rest: { opacity: 0, scale: 0.6, rotate: -30 }, hover: { opacity: 1, scale: 1, rotate: 0 } }}
-            className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-paper text-ink"
-            aria-hidden="true"
-          >
-            <ArrowUR size={18} />
-          </motion.span>
+          </div>
         </div>
 
-        <div className="mt-4 flex flex-1 flex-col">
+        <div className="flex flex-col p-5 sm:p-7 md:flex-1 lg:p-10">
           <div className="flex items-baseline justify-between gap-3">
-            <h3 className="font-display text-2xl leading-tight sm:text-[1.7rem]">{p.name}</h3>
+            <h3 className="font-display text-[1.7rem] leading-tight sm:text-3xl lg:text-4xl">{p.name}</h3>
             <span className="shrink-0 font-mono text-[11px] text-muted">№{String(i + 1).padStart(2, "0")}</span>
           </div>
-          <p className="mt-0.5 font-hand text-xl leading-none text-accent">{p.kind}</p>
+          <p className="mt-1 font-hand text-xl leading-tight text-accent">{p.kind}</p>
           <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted">{p.description}</p>
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technology stack">
+          <ul className="mt-4 flex flex-wrap gap-1.5 md:mt-auto md:pt-6" aria-label="Technology stack">
             {p.tech.map((t) => (
               <li key={t} className="rounded-[3px] border border-line px-2 py-0.5 font-mono text-[11px] text-muted">
                 {t}
               </li>
             ))}
           </ul>
-          <div className="mt-auto pt-5">
+          <div className="pt-4 empty:hidden">
             <ProjectLinks p={p} />
           </div>
         </div>
+
+        <motion.div style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-ink" aria-hidden="true" />
       </motion.article>
-    </Reveal>
+    </li>
   );
 }
 
 export default function Projects() {
   const { openDirectory } = useNav();
-  const featured = projects.filter((p) => p.featured);
-  const [a, b, c, d, e, f] = featured;
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative border-y border-line bg-surface/50 px-5 py-28 sm:px-8 lg:px-12 lg:py-36">
@@ -104,17 +118,15 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* asymmetric bento */}
-        <div className="grid gap-x-8 gap-y-16 lg:grid-cols-12">
-          <Card p={a} i={0} ratio="aspect-[16/10]" className="lg:col-span-7" />
-          <Card p={b} i={1} ratio="aspect-[4/3]" className="lg:col-span-5 lg:mt-24" />
-          <Card p={c} i={2} ratio="aspect-[4/3]" className="lg:col-span-4" />
-          <Card p={d} i={3} ratio="aspect-[3/4]" className="lg:col-span-4 lg:-mt-10" />
-          <Card p={e} i={4} ratio="aspect-[4/3]" className="lg:col-span-4 lg:mt-14" />
-          <Card p={f} i={5} ratio="aspect-[16/9]" className="lg:col-span-8" />
+        <ol>
+          {projects.map((p, i) => (
+            <StackCard key={p.id} p={p} i={i} />
+          ))}
+        </ol>
 
-          <Reveal className="lg:col-span-4">
-            <div className="relative flex h-full min-h-[18rem] flex-col justify-between overflow-hidden rounded-[4px] bg-ink p-7 text-paper">
+        <div className="mt-20">
+          <Reveal>
+            <div className="relative flex h-full min-h-[16rem] flex-col justify-between gap-6 overflow-hidden rounded-[4px] bg-ink p-7 text-paper">
               <svg className="absolute -right-10 -top-10 h-56 w-56 opacity-20" viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true">
                 {[12, 22, 32, 42].map((r) => (
                   <circle key={r} cx="50" cy="50" r={r} strokeDasharray="2 3" />

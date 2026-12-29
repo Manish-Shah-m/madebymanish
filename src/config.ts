@@ -11,8 +11,6 @@ export const site = {
   github: "https://github.com/Manish-Shah-m",
   instagramHandle: "@manish_maxed_out",
   githubHandle: "github.com/Manish-Shah-m",
-  available: true,
-  availabilityText: "Open to new projects",
   /**
    * Optional: a form endpoint (Formspree, Getform, your own Express route…).
    * Set VITE_CONTACT_ENDPOINT at build time, or paste the URL here.
@@ -117,6 +115,7 @@ export type ArtKind =
   | "agri"
   | "corp"
   | "green"
+  | "database"
   | "kmeans"
   | "shap"
   | "curves";
@@ -132,12 +131,11 @@ export interface Project {
   tech: string[];
   art: ArtKind;
   tone: Tone;
-  featured?: boolean;
   /** Add a real screenshot URL/path to replace the illustrated preview */
   image?: string;
   /** Add the deployed URL to show a "Live preview" link */
   live?: string;
-  /** Add the exact repository URL; otherwise a GitHub search link is used */
+  /** Repository URL; the GitHub link is hidden while empty */
   repo?: string;
   /** Jump to a section of this portfolio instead of an external site */
   internal?: NavId;
@@ -147,143 +145,80 @@ export const projects: Project[] = [
   {
     id: "dermalign",
     name: "DermAlign",
-    kind: "AI skincare recommendations",
+    kind: "AI-Powered Skincare Recommendation System",
     description:
-      "An AI-powered skincare recommendation system that matches skin concerns and preferences to suitable product suggestions.",
+      "Built a full-stack skincare platform that generates personalized product and routine recommendations from users' skin concerns, skin assessments, and ingredient preferences.",
     categories: ["Machine Learning", "Full-Stack / MERN"],
     tech: ["Python", "Scikit-learn", "Pandas", "React"],
     art: "skin",
     tone: "rose",
-    featured: true,
+    live: "", // deployed URL
+    repo: "", // repository URL
   },
   {
-    id: "stitch-hue",
-    name: "STITCH & HUE",
-    kind: "E-commerce platform",
+    id: "bit-nepal",
+    name: "BIT Nepal",
+    kind: "BIT Past Question & Learning Platform",
     description:
-      "An online storefront with product browsing, cart and checkout flow, designed around a clean editorial look.",
+      "Developed a web platform providing PU BIT students with past examination questions, study materials, important topics, and academic resources.",
     categories: ["Full-Stack / MERN", "Web Design"],
-    tech: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
-    art: "fashion",
-    tone: "clay",
-    featured: true,
-  },
-  {
-    id: "javafood",
-    name: "JavaFood",
-    kind: "Food delivery application",
-    description:
-      "An online food delivery app covering menu browsing, cart management and the ordering flow.",
-    categories: ["Full-Stack / MERN"],
-    tech: ["JavaScript", "Node.js", "Express.js", "MongoDB"],
-    art: "food",
-    tone: "sun",
-    featured: true,
-  },
-  {
-    id: "himalayan-home",
-    name: "Himalayan Home",
-    kind: "Travel & tourism website",
-    description:
-      "A travel and tourism website with destination storytelling, built to feel calm, scenic and easy to browse.",
-    categories: ["Web Design", "Frontend Development"],
-    tech: ["React", "Tailwind CSS", "Figma"],
-    art: "mountain",
-    tone: "moss",
-    featured: true,
-  },
-  {
-    id: "bit-past-questions",
-    name: "BIT Past Questions",
-    kind: "Academic question archive",
-    description:
-      "A searchable archive of past exam questions so students can revise by subject and semester.",
-    categories: ["Full-Stack / MERN"],
     tech: ["React", "Node.js", "Express.js", "MongoDB"],
     art: "archive",
     tone: "sand",
-    featured: true,
+    live: "", // deployed URL
+    repo: "", // repository URL
   },
   {
-    id: "nepal-green-alliance",
-    name: "Nepal Green Alliance",
-    kind: "NGO website",
+    id: "datadock",
+    name: "DataDock",
+    kind: "Database Management & Query Platform",
     description:
-      "A website for an environmental non-profit — focused on clear storytelling, approachable content and accessibility.",
-    categories: ["Web Design", "Frontend Development"],
-    tech: ["React", "Tailwind CSS", "Figma"],
-    art: "green",
-    tone: "moss",
-    featured: true,
-  },
-  {
-    id: "agrinepal-cropnest",
-    name: "AgriNepal / CropNest",
-    kind: "Agriculture platform",
-    description:
-      "An agriculture-focused digital platform that brings crop information and farming resources into one place.",
+      "Developed a database management platform supporting PostgreSQL, MySQL, and MongoDB, enabling users to explore databases and perform CRUD operations through an intuitive interface.",
     categories: ["Full-Stack / MERN"],
-    tech: ["React", "Node.js", "Express.js", "MongoDB"],
-    art: "agri",
-    tone: "sand",
+    tech: ["PostgreSQL", "MySQL", "MongoDB"],
+    art: "database",
+    tone: "ink",
+    live: "", // deployed URL
+    repo: "", // repository URL
+  },
+  {
+    id: "foodexpress",
+    name: "FoodExpress",
+    kind: "Online Food Ordering Platform",
+    description:
+      "Built an online food ordering platform with an AI-powered chatbot that answers customers' food-related queries. Integrated an interactive map for delivery location selection, with automated delivery charges calculated from distance.",
+    categories: ["Full-Stack / MERN", "Frontend Development"],
+    tech: ["AI chatbot", "Interactive maps"],
+    art: "food",
+    tone: "sun",
+    live: "", // deployed URL
+    repo: "", // repository URL
   },
   {
     id: "pregnancy-guide-nepal",
     name: "Pregnancy Guide Nepal",
-    kind: "Health information platform",
+    kind: "Maternal Health & Wellness Platform",
     description:
-      "An informational health platform that presents pregnancy guidance in a clear, readable and gentle interface.",
+      "Developed a digital resource platform offering pregnancy guidance, nutrition plans, medical alerts, baby care information, and mental wellness support for Nepali mothers.",
     categories: ["Frontend Development", "Web Design"],
     tech: ["HTML", "CSS", "JavaScript"],
     art: "health",
-    tone: "rose",
+    tone: "clay",
+    live: "", // deployed URL
+    repo: "", // repository URL
   },
   {
-    id: "atom",
-    name: "ATOM",
-    kind: "Corporate website",
+    id: "himalayan-drive",
+    name: "Himalayan Drive",
+    kind: "3D Browser-Based Highway Driving Game",
     description:
-      "A corporate website with a structured layout, strong typography and a responsive component system.",
-    categories: ["Frontend Development", "Web Design"],
-    tech: ["React", "Next.js", "Tailwind CSS"],
-    art: "corp",
-    tone: "ink",
-  },
-  {
-    id: "kmeans-playground",
-    name: "K-Means Playground",
-    kind: "Interactive experiment",
-    description:
-      "A live clustering sandbox with real k-means maths, draggable centroids and an elbow chart — right on this site.",
-    categories: ["Data Science", "Experiments"],
-    tech: ["TypeScript", "React", "SVG", "k-means++"],
-    art: "kmeans",
-    tone: "ink",
-    internal: "lab",
-  },
-  {
-    id: "explainability-lab",
-    name: "Explainability Lab",
-    kind: "Interactive experiment",
-    description:
-      "Exact SHAP-style feature contributions for a logistic-regression model trained in the browser on a synthetic dataset.",
-    categories: ["Machine Learning", "Experiments"],
-    tech: ["TypeScript", "Logistic Regression", "SHAP values"],
-    art: "shap",
-    tone: "ink",
-    internal: "lab",
-  },
-  {
-    id: "diagnostics-lab",
-    name: "Model Diagnostics Lab",
-    kind: "Interactive experiment",
-    description:
-      "Under- and over-fitting explored with real polynomial fits, learning curves and a live confusion matrix.",
-    categories: ["Machine Learning", "Data Science", "Experiments"],
-    tech: ["TypeScript", "Polynomial regression", "Metrics"],
-    art: "curves",
-    tone: "ink",
-    internal: "lab",
+      "A browser-based 3D highway driving game inspired by Nepal's roads. No accounts; progress lives in localStorage (key: himalayan-drive).",
+    categories: ["Experiments", "Frontend Development"],
+    tech: ["3D", "localStorage"],
+    art: "mountain",
+    tone: "moss",
+    live: "", // deployed URL
+    repo: "", // repository URL
   },
 ];
 
@@ -318,7 +253,3 @@ export const services = {
     "Exploratory Data Analysis",
   ],
 };
-
-export function repoLink(p: Project): string {
-  return p.repo ?? `${site.github}?tab=repositories&q=${encodeURIComponent(p.name.split(" / ")[0])}`;
-}

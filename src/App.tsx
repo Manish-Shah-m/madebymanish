@@ -57,8 +57,15 @@ function LabSection() {
 export default function App() {
   const { theme, toggle } = useTheme();
   const [view, setView] = useState<View>(parseView);
+  const [loading, setLoading] = useState(true);
   const pending = useRef<string | null>(null);
   const active = useActiveSection(sectionIds, view === "home");
+
+  useEffect(() => {
+    const reduce = prefersReducedMotion();
+    const timer = window.setTimeout(() => setLoading(false), reduce ? 120 : 650);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   /* smooth scrolling */
   useEffect(() => {
@@ -97,12 +104,12 @@ export default function App() {
   useEffect(() => {
     const title =
       view === "projects"
-        ? "ManishCodes Project Directory — Manish Shah | MERN, Web Design & Data Science"
-        : "ManishCodes — Manish Shah | Web Designer, MERN Developer & Data Scientist";
+        ? "MadeByManish Projects — Manish Shah | MERN, Web Design & Data Science"
+        : "MadeByManish — Manish Shah | Web Design, MERN Development & Data Science";
     const description =
       view === "projects"
-        ? "Browse ManishCodes' web design, MERN full-stack and data science projects by Manish Shah."
-        : "ManishCodes is Manish Shah's portfolio for web design, MERN development, React projects and interactive data science.";
+        ? "Browse MadeByManish, Manish Shah's portfolio of web design, MERN full-stack and data science projects."
+        : "MadeByManish (Made by Manish) is Manish Shah's portfolio for web design, MERN development, React projects and data science.";
     document.title = title;
 
     const setMeta = (selector: string, attribute: "name" | "property", content: string) => {
@@ -169,6 +176,32 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <NavContext.Provider value={ctx}>
+        <AnimatePresence>
+          {loading && (
+            <motion.div
+              role="status"
+              aria-label="Loading portfolio"
+              className="fixed inset-0 z-[100] grid place-items-center bg-paper"
+              initial={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion() ? 0.01 : 0.35, ease: [0.2, 0.7, 0.2, 1] }}
+            >
+              <div className="flex items-center gap-3">
+                <span className="font-display text-xl italic text-ink" style={{ fontWeight: 600 }}>
+                  MadeByManish
+                </span>
+                <motion.span
+                  aria-hidden="true"
+                  className="block h-px w-10 bg-accent"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: prefersReducedMotion() ? 0.01 : 0.45, ease: [0.2, 0.7, 0.2, 1] }}
+                  style={{ transformOrigin: "left" }}
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
         <a
           href="#main"
           className="fixed left-3 top-3 z-[80] -translate-y-20 rounded-full bg-ink px-4 py-2 font-mono text-xs text-paper transition-transform focus:translate-y-0"
